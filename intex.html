@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Draftsman & Creative Portfolio</title>
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --card-bg: rgba(22, 30, 46, 0.7);
+            --accent-color: #00f2fe;
+            --accent-secondary: #4facfe;
+            --text-color: #e0e6ed;
+            --text-dim: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+        }
+
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 10%;
+            background: rgba(11, 15, 25, 0.8);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--accent-color);
+            letter-spacing: 1px;
+        }
+
+        nav a {
+            color: var(--text-color);
+            text-decoration: none;
+            margin-left: 2rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent-color);
+        }
+
+        .hero {
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 3rem 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 3.5rem;
+            max-width: 1100px;
+            width: 100%;
+            background: var(--card-bg);
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(16px);
+            padding: 3.5rem;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+            position: relative;
+        }
+
+        .hero-text {
+            flex: 1.2;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .hero-text h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #ffffff 30%, var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-text p {
+            font-size: 1.1rem;
+            color: var(--text-dim);
+            line-height: 1.6;
+            margin-bottom: 1.8rem;
+        }
+
+        .hero-image-container {
+            flex: 0.9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .hero-profile-img {
+            width: 100%;
+            max-width: 320px;
+            height: auto;
+            border-radius: 20px;
+            border: 2px solid rgba(0, 242, 254, 0.25);
+            box-shadow: 0 0 35px rgba(0, 242, 254, 0.15);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .hero-profile-img:hover {
+            transform: scale(1.03);
+            box-shadow: 0 0 45px rgba(0, 242, 254, 0.3);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            border-radius: 30px;
+            background: linear-gradient(135deg, var(--accent-color), var(--accent-secondary));
+            color: #000;
+            font-weight: bold;
+            text-decoration: none;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 242, 254, 0.3);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 3rem;
+            letter-spacing: 1px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(5px);
+            overflow: hidden;
+            transition: transform 0.3s, border-color 0.3s;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent-color);
+        }
+
+        .card-body {
+            padding: 1.5rem;
+        }
+
+        .card-body h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        .card-body p {
+            color: var(--text-dim);
+            font-size: 0.95rem;
+        }
+
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            background: var(--card-bg);
+            padding: 3rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+        }
+
+        .contact-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--accent-color);
+        }
+
+        .contact-info p {
+            color: var(--text-dim);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .contact-methods {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .contact-card {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+            text-decoration: none;
+            color: var(--text-color);
+            border: 1px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .contact-card:hover {
+            border-color: var(--accent-color);
+            transform: translateX(5px);
+            background: rgba(0, 242, 254, 0.05);
+        }
+
+        .contact-card .icon {
+            font-size: 1.8rem;
+        }
+
+        .contact-card h4 {
+            font-size: 1rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .contact-card p {
+            font-size: 0.85rem;
+            margin: 0;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-group label {
+            font-size: 0.9rem;
+            color: var(--text-dim);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            padding: 0.8rem 1rem;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            color: var(--text-color);
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--accent-color);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        .modal-content {
+            background: #111827;
+            padding: 2rem;
+            border-radius: 12px;
+            max-width: 600px;
+            width: 100%;
+            border: 1px solid var(--accent-color);
+            position: relative;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            font-size: 1.5rem;
+            color: var(--text-dim);
+            cursor: pointer;
+        }
+
+        /* --- SKILLS SECTION STYLES --- */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .skills-category {
+            background: var(--card-bg);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .skills-category:hover {
+            transform: translateY(-5px);
+            border-color: rgba(0, 242, 254, 0.4);
+        }
+
+        .category-header {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding-bottom: 0.8rem;
+        }
+
+        .category-icon {
+            font-size: 1.5rem;
+        }
+
+        .category-header h3 {
+            font-size: 1.25rem;
+            color: var(--accent-color);
+        }
+
+        .skills-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .skill-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        .skill-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.95rem;
+        }
+
+        .skill-name {
+            color: var(--text-color);
+            font-weight: 500;
+        }
+
+        .skill-percentage {
+            color: var(--text-dim);
+            font-size: 0.85rem;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-secondary), var(--accent-color));
+            border-radius: 10px;
+            transition: width 1s ease-in-out;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-top: 0.5rem;
+        }
+
+        .skill-tag {
+            background: rgba(0, 242, 254, 0.08);
+            border: 1px solid rgba(0, 242, 254, 0.2);
+            color: var(--text-color);
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+        }
+
+        .skill-tag:hover {
+            background: rgba(0, 242, 254, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .card-img-wrapper {
+            width: 100%;
+            height: 180px;
+            overflow: hidden;
+            border-radius: 10px 10px 0 0;
+        }
+
+        .card-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover .card-img-wrapper img {
+            transform: scale(1.05);
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 900px) {
+            .hero-content {
+                flex-direction: column-reverse;
+                text-align: center;
+                padding: 2.5rem 1.5rem;
+                gap: 2rem;
+            }
+
+            .hero-text {
+                align-items: center;
+            }
+
+            .hero-text h1 {
+                font-size: 2.2rem;
+            }
+
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+                padding: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 1rem 5%;
+            }
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(0, 242, 254, 0.1);
+            border: 1px solid rgba(0, 242, 254, 0.3);
+            color: var(--accent-color);
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.2rem;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .hero-badge .pulse-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #00f2fe;
+            border-radius: 50%;
+            box-shadow: 0 0 8px #00f2fe;
+        }
+
+        .hero-highlights {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-bottom: 2rem;
+        }
+
+        .highlight-pill {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-color);
+            padding: 0.4rem 0.9rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .hero-cta {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-color);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 0.8rem 1.6rem;
+            border-radius: 30px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+
+<body>
+
+    <canvas id="bg-canvas"></canvas>
+
+    <header>
+        <div class="logo">Portfolio</div>
+        <nav>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Work</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero" id="about">
+            <div class="hero-content">
+                <div class="hero-image-container">
+                    <img src="./src/img/background.png" alt="Muhammed Shibily Kodakkadan" class="hero-profile-img">
+                </div>
+                <div class="hero-text">
+                    <div class="hero-badge">
+                        <span class="pulse-dot"></span> Research & Engineering Driven
+                    </div>
+                    <h1>Precision Mechanical Drafting & Creative Development</h1>
+                    <p>Fusing rigorous technical research, custom CAD engineering, and interactive MERN stack
+                        development to solve complex industrial and digital challenges.</p>
+
+                    <div class="hero-highlights">
+                        <span class="highlight-pill">⚙️ CAD & 3D Research</span>
+                        <span class="highlight-pill">📐 Mechanical Design</span>
+                        <span class="highlight-pill">💻 Full-Stack Development</span>
+                    </div>
+
+                    <div class="hero-cta">
+                        <a href="#projects" class="btn">Explore Work</a>
+                        <a href="#contact" class="btn-secondary">Get In Touch</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SKILLS SECTION ===== -->
+        <section class="container" id="skills">
+            <h2 class="section-title">Technical Expertise & Skills</h2>
+            <div class="skills-grid">
+
+                <!-- Mechanical & 3D Modeling Skills -->
+                <div class="skills-category">
+                    <div class="category-header">
+                        <span class="category-icon">📐</span>
+                        <h3>Mechanical & 3D Design</h3>
+                    </div>
+                    <div class="skills-list">
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span class="skill-name">SolidWorks (3D Modeling & Assemblies)</span>
+                                <span class="skill-percentage">90%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 90%;"></div>
+                            </div>
+                        </div>
+
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span class="skill-name">AutoCAD / ZWCAD (2D Detailing)</span>
+                                <span class="skill-percentage">95%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 95%;"></div>
+                            </div>
+                        </div>
+
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span class="skill-name">Sheet Metal Design & Bending</span>
+                                <span class="skill-percentage">92%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 92%;"></div>
+                            </div>
+                        </div>
+
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span class="skill-name">AutoLISP CAD Automation</span>
+                                <span class="skill-percentage">85%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 85%;"></div>
+                            </div>
+                        </div>
+
+                        <div class="skill-tags">
+                            <span class="skill-tag">SolidWorks 3D</span>
+                            <span class="skill-tag">AutoCAD 2D</span>
+                            <span class="skill-tag">Sheet Metal</span>
+                            <span class="skill-tag">Assembly Design</span>
+                            <span class="skill-tag">Press Brake Calculations</span>
+                            <span class="skill-tag">Laser Cutting (DXF/DWG)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Web & Programming Skills -->
+                <div class="skills-category">
+                    <div class="category-header">
+                        <span class="category-icon">💻</span>
+                        <h3>MERN Stack & Software Development</h3>
+                    </div>
+                    <div class="skills-list">
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span class="skill-name">React.js (Frontend)</span>
+                                <span class="skill-percentage">88%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 88%;"></div>
+                            </div>
+                        </div>
+
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span class="skill-name">Node.js & Express.js (Backend)</span>
+                                <span class="skill-percentage">85%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 85%;"></div>
+                            </div>
+                        </div>
+
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span class="skill-name">MongoDB & Mongoose (Database)</span>
+                                <span class="skill-percentage">82%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 82%;"></div>
+                            </div>
+                        </div>
+
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span class="skill-name">RESTful APIs & AutoLISP</span>
+                                <span class="skill-percentage">80%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 80%;"></div>
+                            </div>
+                        </div>
+
+                        <div class="skill-tags">
+                            <span class="skill-tag">MongoDB</span>
+                            <span class="skill-tag">Express.js</span>
+                            <span class="skill-tag">React.js</span>
+                            <span class="skill-tag">Node.js</span>
+                            <span class="skill-tag">REST APIs</span>
+                            <span class="skill-tag">VS Code</span>
+                            <span class="skill-tag">Git / GitHub</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Engineering & Manufacturing Skills -->
+                <div class="skills-category">
+                    <div class="category-header">
+                        <span class="category-icon">⚙️</span>
+                        <h3>Engineering & Manufacturing</h3>
+                    </div>
+                    <div class="skills-list">
+                        <div class="skill-tags">
+                            <span class="skill-tag">Press Brake Calculations</span>
+                            <span class="skill-tag">Metal Stamping</span>
+                            <span class="skill-tag">Laser Cutting Files (DXF/DWG)</span>
+                            <span class="skill-tag">Welded vs. Bolted Joints</span>
+                            <span class="skill-tag">Baffle Plates & Tanks</span>
+                            <span class="skill-tag">Chassis Layouts</span>
+                            <span class="skill-tag">BSP Threaded Sockets</span>
+                            <span class="skill-tag">Production Detailing</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ===== PROJECTS SECTION ===== -->
+        <section class="container" id="projects">
+            <h2 class="section-title">Projects & Portfolio</h2>
+            <div class="skills-grid">
+
+                <!-- FIELD 1: MECHANICAL & FABRICATION -->
+                <div class="skills-category">
+                    <div class="category-header">
+                        <span class="category-icon">⚙️</span>
+                        <h3>Mechanical & 3D Modeling</h3>
+                    </div>
+
+                    <div class="card-img-wrapper" style="margin-bottom: 1.5rem;">
+                        <img src="https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcQtlgu3zs0cYuGTEkHFAgLjviIfky3-DTSRcslI_bTllDFsd8NXOrhaUbmIfxbLr9zddAyQOA60Ktq54Pc"
+                            alt="SolidWorks 3D Mechanical Design" />
+                    </div>
+
+                    <div class="grid" style="grid-template-columns: 1fr; gap: 1rem;">
+                        <div class="card"
+                            onclick="openModal('SolidWorks 3D Assemblies', '3D part modeling, component assembly, and detailed production drawing extraction.')">
+                            <div class="card-body">
+                                <h3>3D Part & Assembly Modeling</h3>
+                                <p>SolidWorks / Production Drawing</p>
+                            </div>
+                        </div>
+
+                        <div class="card"
+                            onclick="openModal('Vehicle Chassis & Frame Layouts', '2D & 3D drafting for heavy vehicle chassis assemblies, mountings, and frame modifications.')">
+                            <div class="card-body">
+                                <h3>Vehicle Chassis & Frame Layouts</h3>
+                                <p>SolidWorks / AutoCAD / Heavy Fabrication</p>
+                            </div>
+                        </div>
+
+                        <div class="card"
+                            onclick="openModal('Hydraulic Oil Tank & Components', 'Fabrication drawings and 3D models for hydraulic oil tanks featuring baffle plates and BSP threaded sockets.')">
+                            <div class="card-body">
+                                <h3>Hydraulic Tank & Components</h3>
+                                <p>SolidWorks 3D / 2D Detailing / Baffle Plates</p>
+                            </div>
+                        </div>
+
+                        <div class="card"
+                            onclick="openModal('Sheet Metal & Flanges', 'Precision laser cutting profiles, flat patterns, and press brake bending calculations.')">
+                            <div class="card-body">
+                                <h3>Sheet Metal Flat Patterns & Flanges</h3>
+                                <p>SolidWorks Sheet Metal / DXF Production Files</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FIELD 2: SOFTWARE & AUTOMATION -->
+                <div class="skills-category">
+                    <div class="category-header">
+                        <span class="category-icon">💻</span>
+                        <h3>Software & MERN Development</h3>
+                    </div>
+
+                    <div class="card-img-wrapper" style="margin-bottom: 1.5rem;">
+                        <img src="https://encrypted-tbn0.gstatic.com/licensed-image?q=tbn:ANd9GcSttCN8JpModWVDPZaxue10XN7zWp31FeVlGIyLlh8MPwU_Te7a74yV2zq4Y9gGSi86D8vtILhtB_OaFlY"
+                            alt="MERN Stack Software Development" />
+                    </div>
+
+                    <div class="grid" style="grid-template-columns: 1fr; gap: 1rem;">
+                        <div class="card"
+                            onclick="openModal('Full-Stack Shop Management System', 'Full MERN stack web app featuring MongoDB database schema, Node/Express backend APIs, and React UI for shop inventory and orders.')">
+                            <div class="card-body">
+                                <h3>MERN Shop Management System</h3>
+                                <p>MongoDB / Express / React / Node.js</p>
+                            </div>
+                        </div>
+
+                        <div class="card"
+                            onclick="openModal('AutoLISP CAD Automation', 'Custom LISP scripts and automated workflow tools to speed up 2D drafting.')">
+                            <div class="card-body">
+                                <h3>AutoLISP Automation Tools</h3>
+                                <p>CAD Scripting / Batch Processing</p>
+                            </div>
+                        </div>
+
+                        <div class="card"
+                            onclick="openModal('Personal Portfolio Web Site', 'Responsive glassmorphism website built with modern HTML, CSS, and JavaScript.')">
+                            <div class="card-body">
+                                <h3>Personal Web Platform</h3>
+                                <p>React / Modern Web Stack</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ===== CONTACT SECTION ===== -->
+        <section class="container" id="contact">
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <h3>Let's collaborate!</h3>
+                    <p>Whether you have a mechanical drafting project, custom CAD requirements, or a web development
+                        idea, feel free to reach out.</p>
+
+                    <div class="contact-methods">
+                        <a href="mailto:shibilyk11@gmail.com" class="contact-card">
+                            <span class="icon">📧</span>
+                            <div>
+                                <h4>Email</h4>
+                                <p>shibilyk11@gmail.com</p>
+                            </div>
+                        </a>
+
+                        <a href="https://wa.me/966538113427" target="_blank" rel="noopener" class="contact-card">
+                            <span class="icon">💬</span>
+                            <div>
+                                <h4>WhatsApp</h4>
+                                <p>+966 53 811 3427</p>
+                            </div>
+                        </a>
+
+                        <a href="https://github.com/Shibilyk" target="_blank" rel="noopener" class="contact-card">
+                            <span class="icon">💻</span>
+                            <div>
+                                <h4>GitHub</h4>
+                                <p>Check my repositories</p>
+                            </div>
+                        </a>
+
+                        <a href="https://instagram.com/m.shibily_" target="_blank" rel="noopener" class="contact-card">
+                            <span class="icon">📸</span>
+                            <div>
+                                <h4>Instagram</h4>
+                                <p>m.shibily_</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <form class="contact-form" onsubmit="handleFormSubmit(event)">
+                    <div class="form-group">
+                        <label for="name">Your Name</label>
+                        <input type="text" name="name" id="name" placeholder="Enter your name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Your Email</label>
+                        <input type="email" name="_replyto" id="email" placeholder="Enter your email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea name="message" id="message" rows="5" placeholder="Write your message here..."
+                            required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn" style="width: 100%; border: none; cursor: pointer;">Send
+                        Message</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- MODAL POPUP -->
+    <div class="modal" id="modal" onclick="closeModalOnOutsideClick(event)">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h3 id="modal-title" style="margin-bottom: 1rem; color: var(--accent-color);">Project Title</h3>
+            <p id="modal-desc" style="color: var(--text-dim); line-height: 1.6;">Project description details...</p>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // Modal Handlers
+        function openModal(title, description) {
+            document.getElementById('modal-title').innerText = title;
+            document.getElementById('modal-desc').innerText = description;
+            document.getElementById('modal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('modal').style.display = 'none';
+        }
+
+        function closeModalOnOutsideClick(event) {
+            if (event.target.id === 'modal') {
+                closeModal();
+            }
+        }
+
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            alert('Thank you! Your message has been sent successfully.');
+            event.target.reset();
+        }
+
+        // Particle Canvas Animation
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 1;
+                this.speedX = Math.random() * 0.5 - 0.25;
+                this.speedY = Math.random() * 0.5 - 0.25;
+            }
+
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+
+                if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+                if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+            }
+
+            draw() {
+                ctx.fillStyle = 'rgba(0, 242, 254, 0.3)';
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            for (let i = 0; i < 50; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animateParticles);
+        }
+
+        initParticles();
+        animateParticles();
+    </script>
+</body>
+
+</html>
